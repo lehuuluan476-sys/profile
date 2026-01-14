@@ -1,0 +1,7 @@
+{
+  "name": "Luan LinkTree - GDU Edition",
+  "description": "A high-performance personal landing page for Lê Hữu Luận, featuring a secure admin dashboard, link management, and real-time click analytics.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

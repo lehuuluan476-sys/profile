@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lê Hữu Luận | Digital Identity</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff4500;
+            --secondary: #fb923c;
+            --fire-core: #ff8c00;
+            --fire-outer: #ff0000;
+            --bg-bright: #0f172a;
+        }
+        body {
+            background-color: var(--bg-bright);
+            color: #f8fafc;
+            overflow-x: hidden;
+            font-family: 'Dancing Script', cursive;
+            scroll-behavior: smooth;
+        }
+        
+        h1, h2, h3, h4, p, span, button, div {
+            font-family: 'Dancing Script', cursive !important;
+        }
+
+        /* Hiệu ứng tự viết chữ */
+        @keyframes write-reveal {
+            from { clip-path: inset(0 100% 0 0); opacity: 0; transform: translateY(5px); }
+            to { clip-path: inset(0 0 0 0); opacity: 1; transform: translateY(0); }
+        }
+        .animate-write {
+            animation: write-reveal 2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        /* Hiệu ứng trồi lên */
+        @keyframes entry-up {
+            from { opacity: 0; transform: translateY(40px) scale(0.98); filter: blur(10px); }
+            to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+        }
+        .entry-up { opacity: 0; animation: entry-up 1.5s cubic-bezier(0.23, 1, 0.32, 1) forwards; }
+
+        /* Hiệu ứng lửa cháy rực rỡ (Cinematic Fire FX) */
+        @keyframes fire-flicker {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 1; }
+        }
+        @keyframes fire-swirl {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        @keyframes fire-glow-pulse {
+            0%, 100% { box-shadow: 0 0 40px var(--fire-outer), 0 0 80px var(--fire-core), inset 0 0 20px var(--primary); }
+            50% { box-shadow: 0 0 60px #ff2200, 0 0 120px #ffcc00, inset 0 0 40px #ff2200; }
+        }
+
+        .fire-container {
+            position: relative;
+            padding: 10px;
+            z-index: 10;
+        }
+
+        /* Lớp lửa nền */
+        .fire-aura {
+            position: absolute;
+            inset: -5px;
+            background: linear-gradient(0deg, var(--fire-outer), var(--fire-core), transparent);
+            filter: blur(25px);
+            z-index: -1;
+            opacity: 0.8;
+            border-radius: 4rem;
+            animation: fire-flicker 0.15s infinite alternate;
+        }
+
+        .fire-aura-secondary {
+            position: absolute;
+            inset: -15px;
+            background: radial-gradient(circle, var(--fire-core) 0%, transparent 70%);
+            filter: blur(40px);
+            z-index: -2;
+            opacity: 0.5;
+            animation: fire-flicker 0.2s infinite;
+        }
+
+        .fire-frame {
+            border: 4px solid #ff4500;
+            position: relative;
+            z-index: 10;
+            animation: fire-glow-pulse 1.5s infinite alternate;
+            background: #000;
+        }
+
+        /* Hạt lửa lơ lửng */
+        @keyframes spark-rise {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-100px) scale(0); opacity: 0; }
+        }
+        .spark {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            filter: blur(1px);
+            box-shadow: 0 0 10px #ffcc00;
+            pointer-events: none;
+            z-index: 11;
+        }
+
+        .glass-card {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.6s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+        .glass-card:hover {
+            border-color: var(--secondary);
+            background: rgba(51, 65, 85, 0.6);
+            transform: translateY(-12px);
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #ffffff 30%, #fb923c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glow-spot {
+            position: fixed;
+            width: 90vw;
+            height: 90vw;
+            border-radius: 50%;
+            filter: blur(180px);
+            opacity: 0.18;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        @media (max-width: 640px) {
+            .mobile-side-by-side {
+                flex-direction: row !important;
+                align-items: center !important;
+                gap: 1rem !important;
+            }
+            .mobile-hide-text {
+                font-size: 0.75rem !important;
+                line-height: 1.2 !important;
+            }
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.35.0"
+  }
+}
+</script>
+</head>
+<body>
+    <div id="root"></div>
+    <div class="glow-spot bg-orange-700 top-[-25%] left-[-25%]"></div>
+    <div class="glow-spot bg-indigo-700 bottom-[-25%] right-[-25%]"></div>
+</body>
+</html>
